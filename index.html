@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday, Princess Rhasidah Uso Macarandas!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- falling hearts get added here by script.js -->
+  <div id="hearts"></div>
+
+  <!-- step 1: the gift -->
+  <section id="intro">
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift">
+      <div class="gift-lid"></div>
+      <div class="gift-box"></div>
+    </div>
+    <p class="hint">Tap to open the gift for you 🎁</p>
+
+    <!-- only shows up if script.js fails to load (the script removes it right away) -->
+    <p class="warn" id="warn">Something did not load. Keep index.html, style.css, script.js and the images folder together in the same folder.</p>
+  </section>
+
+  <!-- step 2: greeting + photos -->
+  <section id="main" class="hidden">
+    <h1 class="title">Happy Birthday, Princess Rhasidah Uso Macarandas!</h1>
+    <p class="subtitle">December 3, 2005</p>
+
+    <div class="carousel" id="carousel"></div>
+
+    <div class="controls">
+      <button id="prev" aria-label="Previous">&#10094;</button>
+      <span id="counter">1 / 10</span>
+      <button id="next" aria-label="Next">&#10095;</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

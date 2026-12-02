@@ -1,0 +1,223 @@
+:root {
+  --blue: #4da3ff;
+  --blue-dark: #1b5fbf;
+  --white: #ffffff;
+  --bg: #030a18;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #0a1d3d 0%, var(--bg) 70%);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- hearts ---------- */
+#hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+.heart {
+  position: absolute;
+  top: -40px;
+  color: var(--blue);
+  opacity: .8;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ---------- gift ---------- */
+#intro {
+  cursor: pointer;
+  height: 100vh;
+  height: 100dvh;   /* fits phone Chrome when the address bar shows/hides */
+  touch-action: manipulation;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.gift { position: relative; width: 130px; cursor: pointer; animation: bounce 1.4s ease-in-out infinite; }
+
+.gift-box, .gift-lid { background: var(--blue); position: relative; }
+
+.gift-box {
+  width: 130px; height: 95px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 0 40px rgba(77, 163, 255, .6);
+}
+
+.gift-lid {
+  width: 150px; height: 32px;
+  left: -10px;
+  border-radius: 6px;
+  background: var(--blue-dark);
+  transition: transform .6s ease, opacity .6s ease;
+  z-index: 2;
+}
+
+/* white ribbons */
+.gift-box::before, .gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: var(--white);
+}
+
+.gift.open { animation: none; }
+.gift.open .gift-lid { transform: translateY(-90px) rotate(-18deg); opacity: 0; }
+
+.hint { color: #9cc8ff; letter-spacing: 1px; }
+
+.gift:focus-visible { outline: 2px solid var(--white); outline-offset: 8px; }
+
+/* warning that stays invisible unless the script never ran */
+.warn {
+  opacity: 0;
+  max-width: 280px;
+  text-align: center;
+  font-size: .8rem;
+  color: #ffb4b4;
+  animation: showWarn .1s 2.5s forwards;
+}
+@keyframes showWarn { to { opacity: 1; } }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ---------- main page ---------- */
+#main {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1s ease;
+}
+
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  text-shadow: 0 0 18px var(--blue);
+  text-align: center;
+}
+
+.subtitle { font-size: .85rem; color: #9cc8ff; margin: 6px 0 20px; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- carousel ---------- */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  perspective: 1000px;
+}
+
+.card {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 220px; height: 330px;
+  margin-left: -110px;
+  transition: transform .6s ease, opacity .6s ease;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* the inner part is what flips, so it doesn't clash with the carousel position */
+.card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transition: transform .6s ease;
+  transform-style: preserve-3d;
+}
+.card.flipped .card-inner { transform: rotateY(180deg); }
+
+.face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  background: var(--white);
+  border-radius: 6px;
+  padding: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .6);
+}
+
+.front { display: flex; flex-direction: column; }
+
+.photo {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; color: var(--white);
+}
+
+.tap {
+  color: var(--blue-dark);
+  font-family: 'Dancing Script', cursive;
+  font-size: 1rem;
+  text-align: center;
+  padding-top: 8px;
+}
+
+.back {
+  transform: rotateY(180deg);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  background: linear-gradient(160deg, #e8f3ff, #ffffff);
+  color: #12335f;
+  padding: 24px;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+/* ---------- controls ---------- */
+.controls { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+
+.controls button {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--blue-dark);
+  color: var(--white);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.controls button:hover { background: var(--blue); }
+
+#counter { min-width: 60px; text-align: center; font-size: .9rem; }
+
+/* short screens, like small laptops */
+@media (max-height: 700px) {
+  .title { font-size: 2.2rem; }
+  .subtitle { margin-bottom: 10px; }
+  .carousel { height: 330px; }
+  .card { width: 190px; height: 290px; margin-left: -95px; }
+}
+
+@media (max-width: 600px) {
+  .title { font-size: 2.2rem; }
+  .card { width: 190px; height: 290px; margin-left: -95px; }
+  .carousel { height: 330px; }
+}
